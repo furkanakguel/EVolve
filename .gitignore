@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.DS_Store
+*.xcworkspace/
+xcuserdata/
+DerivedData/
+.build/
+.swiftpm/
+web/node_modules/
+web/dist/
+*.pyc
+__pycache__/
