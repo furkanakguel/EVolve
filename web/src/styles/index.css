@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  /* DS (Design System) tokens matching iOS UI */
+  --ds-bg: #000000;
+  
+  --ds-surface: rgba(28, 28, 30, 0.8);
+  --ds-surface-raised: rgba(44, 44, 46, 0.8);
+  --ds-surface-border: rgba(255, 255, 255, 0.1);
+  --ds-surface-border-highlight: rgba(255, 255, 255, 0.2);
+  
+  --ds-text-primary: #FFFFFF;
+  --ds-text-secondary: rgba(235, 235, 245, 0.6);
+  --ds-text-tertiary: rgba(235, 235, 245, 0.3);
+  
+  --ds-accent: #0A84FF; /* iOS Blue */
+  --ds-accent-dark: #004080;
+  --ds-accent-warm: #FF453A; /* iOS Red */
+  --ds-accent-blue: #0A84FF;
+  
+  --ds-radius-s: 8px;
+  --ds-radius-m: 16px;
+  --ds-radius-l: 24px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Outfit", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--ds-bg);
+  color: var(--ds-text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Base button resets */
+button {
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Glass Card matching iOS */
+.glass-card {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-surface-border);
+  border-radius: var(--ds-radius-m);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+.glass-card.raised {
+  background: var(--ds-surface-raised);
+}
+
+/* Toggle Styles */
+.toggle-track {
+  width: 50px;
+  height: 30px;
+  background: var(--ds-surface-raised);
+  border-radius: 15px;
+  position: relative;
+  transition: 0.3s;
+  cursor: pointer;
+}
+.toggle-track.active {
+  background: var(--ds-accent);
+}
+.toggle-thumb {
+  width: 26px;
+  height: 26px;
+  background: white;
+  border-radius: 13px;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: 0.3s;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+.toggle-track.active .toggle-thumb {
+  transform: translateX(20px);
+}
+
+/* Minimal Aurora to match iOS if it exists, otherwise just solid dark */
+.aurora-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(circle at top right, rgba(10, 132, 255, 0.15) 0%, transparent 40%),
+              radial-gradient(circle at bottom left, rgba(255, 69, 58, 0.15) 0%, transparent 40%);
+}
+
+/* Animations */
+.fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Range Sliders */
+input[type=range] {
+  -webkit-appearance: none;
+  width: 100%;
+  background: transparent;
+}
+input[type=range]:focus {
+  outline: none;
+}
+input[type=range]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 6px;
+  cursor: pointer;
+  background: var(--ds-surface-border-highlight);
+  border-radius: 3px;
+}
+input[type=range]::-webkit-slider-thumb {
+  height: 24px;
+  width: 24px;
+  border-radius: 12px;
+  background: #ffffff;
+  cursor: pointer;
+  -webkit-appearance: none;
+  margin-top: -9px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
